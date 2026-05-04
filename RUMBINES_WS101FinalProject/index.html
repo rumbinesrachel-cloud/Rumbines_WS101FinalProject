@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maguad-Galon Dental Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        navy: '#152638',
+                        cream: '#fefce8',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .reveal-hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/50 shadow-sm shadow-gray-100/20 transition-all duration-300">
+        <div class="container mx-auto flex items-center justify-between h-20 px-6 max-w-7xl">
+            <a class="flex items-center gap-3 group" href="index.html">
+                <div class="flex flex-col">
+                    <span
+                        class="text-2xl font-serif font-bold text-teal-600 tracking-tight group-hover:text-teal-700 transition-colors">
+                        Maguad-Galon
+                    </span>
+                    <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">
+                        Dental Clinic
+                    </span>
+                </div>
+            </a>
+            <ul class="hidden md:flex items-center gap-8 lg:gap-10">
+                <li>
+                    <a href="index.html" class="relative text-lg font-bold tracking-tight text-teal-600 group">Home<div
+                            class="absolute -bottom-1 left-0 w-full h-0.5 bg-teal-600 rounded-full"></div></a>
+                </li>
+                <li>
+                    <a href="html/about.html"
+                        class="text-lg font-bold tracking-tight text-gray-600 hover:text-teal-600 transition-all duration-300">
+                        About
+                    </a>
+                </li>
+                <li>
+                    <a href="html/services.html"
+                        class="text-lg font-bold tracking-tight text-gray-600 hover:text-teal-600 transition-all duration-300">
+                        Services
+                    </a>
+                </li>
+                <li>
+                    <a href="html/gallery.html"
+                        class="text-lg font-bold tracking-tight text-gray-600 hover:text-teal-600 transition-all duration-300">
+                        Gallery
+                    </a>
+                </li>
+                <li>
+                    <a href="html/contact.html"
+                        class="text-lg font-bold tracking-tight text-gray-600 hover:text-teal-600 transition-all duration-300">
+                        Contact
+                    </a>
+                </li>
+                <li>
+                    <a href="html/contact.html"
+                        class="ml-4 px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest text-white bg-teal-600 shadow-xl shadow-teal-600/20 hover:bg-teal-700 hover:-translate-y-1 transition-all duration-300 inline-block">
+                        Book Appointment
+                    </a>
+                </li>
+            </ul>
+
+            <button id="mobile-menu-btn"
+                class="md:hidden p-2.5 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="text-navy">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="index.html" class="block text-base font-medium text-gray-600 text-teal-600 py-2">Home</a>
+                <a href="html/about.html"
+                    class="block text-base font-medium text-gray-600 hover:text-teal-600 py-2">About</a>
+                <a href="html/services.html"
+                    class="block text-base font-medium text-gray-600 hover:text-teal-600 py-2">Services</a>
+                <a href="html/gallery.html"
+                    class="block text-base font-medium text-gray-600 hover:text-teal-600 py-2">Gallery</a>
+                <a href="html/contact.html"
+                    class="block text-base font-medium text-gray-600 hover:text-teal-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-[85vh] flex items-center justify-center md:justify-start overflow-hidden mt-16">
+        <div class="absolute inset-0 reveal-hidden">
+            <img src="images/treatment_room.webp" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gray-900/60"></div>
+        </div>
+        <div class="relative container mx-auto px-6 md:pl-20 lg:pl-28 text-center md:text-left">
+            <div class="max-w-xl mx-auto md:mx-0">
+                <span
+                    class="animate-fade-up reveal-hidden inline-block text-teal-400 font-bold tracking-[0.25em] uppercase text-[10px] sm:text-xs mb-5 antialiased">
+                    Welcome to Maguad-Galon
+                </span>
+                <h1
+                    class="animate-fade-up reveal-hidden text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-[1.1] mb-6 drop-shadow-sm">
+                    Your Smile,<br>
+                    <span class="text-teal-400">Our Priority</span>
+                </h1>
+                <p class="animate-fade-up reveal-hidden text-lg text-white/90 mb-8 tracking-tight">
+                    Quality dental care in San Jose de Buenavista, Antique. Experience gentle, professional treatment in
+                    a modern clinic environment.
+                </p>
+                <div class="animate-fade-up reveal-hidden flex flex-row flex-wrap items-center md:items-start justify-center md:justify-start gap-4">
+                    <a class="inline-flex items-center gap-2 bg-[#26a092] text-white px-6 py-3 rounded-lg font-sm tracking-tight transition-all duration-300 hover:bg-teal-700"
+                        href="html/services.html">
+                        Our Services
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a class="border border-white/30 text-white px-6 py-3 rounded-lg font-sm tracking-tight transition-all duration-300 hover:bg-white/10 hover:backdrop-blur-md"
+                        href="html/contact.html">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal-hidden fade-up-element [animation-delay:100ms]">
+                <span
+                    class="inline-flex items-center gap-2 text-teal-600 text-xs font-semibold uppercase tracking-widest mb-3 group cursor-default">
+                    <span class="relative flex h-2 w-2 mr-1">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
+                        <path
+                            d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z">
+                        </path>
+                        <path d="M20 3v4"></path>
+                        <path d="M22 5h-4"></path>
+                        <path d="M4 17v2"></path>
+                        <path d="M5 18H3"></path>
+                    </svg>
+                    Why Choose Us
+                </span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-navy leading-tight">
+                    Care that puts you
+                    <span class="relative inline-block">
+                        <span
+                            class="bg-gradient-to-r from-teal-600 to-teal-400 bg-clip-text text-transparent">first</span>
+                    </span>
+                </h2>
+                <p class="mt-4 text-gray-500 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
+                    Experience dental care designed around your comfort, schedule, and smile goals.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+                <div
+                    class="reveal-hidden [animation-delay:100ms] group bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-500">
+                    <div
+                        class="w-16 h-16 mb-8 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-serif text-navy font-bold mb-3 tracking-tight">Safe & Sterile</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">
+                        Your safety is our priority. We strictly adhere to world-class sterilization protocols and
+                        clinical safety standards.
+                    </p>
+                </div>
+
+                <div
+                    class="reveal-hidden [animation-delay:200ms] group bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-500">
+                    <div
+                        class="w-16 h-16 mb-8 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-500 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-serif text-navy font-bold mb-3 tracking-tight">Gentle Care</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">
+                        We specialize in stress-free dentistry. Our team is trained to provide comfortable treatments
+                        for patients of all ages.
+                    </p>
+                </div>
+                <div
+                    class="reveal-hidden [animation-delay:300ms] group bg-white rounded-[2.5rem] p-10 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-500">
+                    <div
+                        class="w-16 h-16 mb-8 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m16 10-4 4-2-2" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-serif text-navy font-bold mb-3 tracking-tight">Modern Equipment</h3>
+                    <p class="text-gray-500 leading-relaxed text-sm">
+                        Leveraging state-of-the-art dental technology to ensure your diagnosis is accurate and your
+                        treatment is efficient.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-gray-200 to-transparent">
+        </div>
+
+        <div class="absolute inset-0 opacity-[0.03]"
+            style="background-image: radial-gradient(circle at 1px 1px, #0d9488 1px, transparent 0); background-size: 40px 40px;">
+        </div>
+
+        <div class="absolute top-20 left-10 w-64 h-64 bg-teal-50 rounded-full blur-3xl opacity-60 animate-pulse"></div>
+        <div
+            class="absolute bottom-20 right-10 w-48 h-48 bg-teal-100 rounded-full blur-3xl opacity-40 animate-pulse [animation-delay:1000ms]">
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-3xl mx-auto">
+                <div
+                    class="reveal-hidden fade-up-element [animation-delay:50ms] inline-flex items-center gap-2 bg-teal-50 border border-teal-100 rounded-full px-4 py-1.5 mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+                    </span>
+                    <span class="text-teal-700 text-xs font-semibold uppercase tracking-widest">Book Now</span>
+                </div>
+
+                <h2
+                    class="reveal-hidden fade-up-element [animation-delay:100ms] text-3xl sm:text-4xl md:text-5xl font-serif text-navy font-bold mb-6 tracking-tight leading-tight">
+                    Ready to Book an
+                    <span class="relative inline-block">
+                        <span class="text-teal-600">Appointment?</span>
+                    </span>
+                </h2>
+
+                <p
+                    class="reveal-hidden fade-up-element [animation-delay:200ms] text-gray-500 mb-10 max-w-lg mx-auto text-lg leading-relaxed">
+                    Visit us at our clinic in Antique or reach out online. <br> We'd love to help you achieve a healthy,
+                    confident smile.
+                </p>
+
+                <div
+                    class="reveal-hidden fade-up-element [animation-delay:400ms] flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="html/contact.html"
+                        class="group relative inline-flex items-center gap-3 bg-teal-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-teal-600/20 hover:bg-teal-700 hover:shadow-2xl hover:shadow-teal-600/30 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden">
+                        <span class="absolute inset-0 -translate-x-full group-hover:translate-x-full "></span>
+                        <span class="relative z-10">Get in Touch</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="relative z-10 group-hover:translate-x-1 transition-transform duration-300">
+                            <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy text-white">
+        <div class="container mx-auto px-4 sm:px-6 py-12 grid grid-cols-[0.6fr_1.4fr] md:grid-cols-3 gap-8">
+            <div class="col-span-2 md:col-span-1">
+                <h3 class="text-xl font-serif font-semibold mb-4">Maguad-Galon Dental Clinic</h3>
+                <p class="text-sm text-white/80 leading-relaxed mb-6">Providing quality dental care to the community of
+                    San Jose de Buenavista, Antique since day one.</p>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-widest text-white/60 mb-3">Follow Us</h4>
+                    <a href="https://www.facebook.com/profile.php?id=61563587521058" target="_blank"
+                        rel="noopener noreferrer"
+                        class="group inline-flex items-center gap-3 bg-white/10 hover:bg-[#1877F2] border border-white/10 hover:border-[#1877F2] rounded-xl px-4 py-2.5 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="currentColor" class="text-white/90 group-hover:text-white transition-colors">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                        <div class="flex flex-col items-start">
+                            <span
+                                class="text-xs font-bold text-white/90 group-hover:text-white leading-none">Facebook</span>
+                            <span
+                                class="text-[10px] text-white/50 group-hover:text-white/70 mt-0.5">@maguadgalondental</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white/90">Quick Links</h3>
+                <ul class="space-y-3 text-sm">
+                    <li><a class="text-white hover:text-teal-400 inline-block transition-colors duration-200"
+                            href="index.html">Home</a></li>
+                    <li><a class="text-white hover:text-teal-400 inline-block transition-colors duration-200"
+                            href="html/about.html">About</a></li>
+                    <li><a class="text-white hover:text-teal-400 inline-block transition-colors duration-200"
+                            href="html/services.html">Services</a></li>
+                    <li><a class="text-white hover:text-teal-400 inline-block transition-colors duration-200"
+                            href="html/gallery.html">Gallery</a></li>
+                    <li><a class="text-white hover:text-teal-400 inline-block transition-colors duration-200"
+                            href="html/contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white/90">Contact Info</h3>
+                <ul class="space-y-4 text-sm text-white/80">
+                    <li class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="mt-1 shrink-0 text-teal-400">
+                            <path
+                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span class="leading-relaxed">D & E Building, Brgy. San Angel, San Jose de Buenavista, Antique</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="mt-1 shrink-0 text-teal-400">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <span>+63 917 123 4567</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="mt-1 shrink-0 text-teal-400">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <div class="flex flex-col">
+                            <span>Mon-Sat: 8:00 AM – 5:00 PM</span>
+                            <span class="text-white/80">Sun: Closed</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 py-5">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <p class="text-xs text-white/60">&copy; 2026 Maguad-Galon Dental Clinic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-8 right-8 z-50 p-4 rounded-full bg-teal-600 text-white shadow-xl shadow-teal-600/30 
+               opacity-0 translate-y-10 pointer-events-none transition-all duration-500 
+               hover:bg-teal-700 hover:shadow-2xl hover:shadow-teal-600/40 hover:-translate-y-1 
+               focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    entry.target.classList.add('animate-fade-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up-element, .reveal-hidden').forEach(el => {
+            observer.observe(el);
+        });
+
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>
